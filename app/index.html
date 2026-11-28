@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RealDeal — Black Friday 2026 deal finder, prices checked today</title>
+<meta name="description" content="40 verified Black Friday and Cyber Monday deals with sale price, usual price, store link and an honest verdict on whether each one is really a deal. Prices checked 28 Nov 2026.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="finder.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="mark">BLACK FRIDAY</span>
+      <h1>RealDeal</h1>
+      <span class="date-badge">Fri 28 Nov 2026 · Cyber Monday 30 Nov</span>
+    </div>
+    <p class="lede">A deal finder that checks the price before it believes the discount.
+      Every deal below was <strong>found and price-checked today</strong> at the named
+      store or in a deals roundup naming the store — and every one carries an honest
+      verdict on whether it is really a deal.</p>
+    <div class="stats">
+      <div class="stat"><b id="stat-deals">–</b><span>verified deals</span></div>
+      <div class="stat"><b id="stat-stores">–</b><span>stores</span></div>
+      <div class="stat"><b id="stat-real">–</b><span>real deals</span></div>
+      <div class="stat"><b id="stat-avg">–</b><span>average saving</span></div>
+      <div class="stat"><b id="stat-saved">–</b><span>biggest cut</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="controls" role="search">
+    <input type="search" id="search" placeholder="Search deals — try “airpods”, “oled”…" aria-label="Search deals">
+    <select id="filter-category" aria-label="Filter by category"></select>
+    <select id="filter-store" aria-label="Filter by store"></select>
+    <select id="filter-discount" aria-label="Minimum discount">
+      <option value="0">Any discount</option>
+      <option value="15">15% off or more</option>
+      <option value="25">25% off or more</option>
+      <option value="40">40% off or more</option>
+      <option value="50">50% off or more</option>
+    </select>
+    <select id="sort" aria-label="Sort deals">
+      <option value="discount">Biggest discount first</option>
+      <option value="saving">Biggest saving first</option>
+      <option value="priceAsc">Lowest price first</option>
+      <option value="priceDesc">Highest price first</option>
+      <option value="store">By store</option>
+    </select>
+    <label class="toggle"><input type="checkbox" id="real-only"> Real deals only</label>
+    <button class="link-btn" id="reset-filters" type="button">Reset filters</button>
+  </div>
+
+  <section class="compare" aria-label="Same product at several stores">
+    <h2>Same product, every store</h2>
+    <p class="sub">Some products are on sale at several stores at once. Here is the same
+      product priced side by side, so the cheapest store wins — not the loudest ad.</p>
+    <div class="compare-list" id="compare-list"></div>
+  </section>
+
+  <div class="deals-head">
+    <h2>All verified deals</h2>
+    <span id="result-count"></span>
+  </div>
+  <div class="grid" id="deal-grid"></div>
+  <p class="empty" id="empty-state" hidden>No deals match those filters — try clearing the search or lowering the minimum discount.</p>
+
+  <section class="method" aria-label="How deals are checked">
+    <div class="method-box">
+      <h2>How a deal earns its badge</h2>
+      <p id="checked-note"></p>
+      <ul id="verdict-key"></ul>
+      <p><strong>How we check:</strong> each price was read on 28 November 2026 at the
+        store named on the card, or in a deals roundup (The Shortcut, WIRED, Mashable,
+        DealNews, TradingView, BeeBulletin, Yahoo Shopping) that names the store and
+        the price. The card shows the source for that deal. A deal whose price or link
+        could not be confirmed is not listed. “Usual price” is the price the store or
+        source lists as the regular price — the discount is computed from those two
+        numbers, so the percentage always adds up.</p>
+      <p><strong>What “really a deal” means:</strong> a big percentage off an inflated
+        usual price is not a deal. The verdict bands are strict on purpose, and the
+        note on each card says the evidence — a record low, a first time under a round
+        number, or a cut so small the product is barely cheaper than usual.</p>
+      <p class="fine">RealDeal is an independent deal finder built for make.fun’s Black
+        Friday bounty. Store links open the product at the store in a new tab; prices
+        and stock change during the sale, so confirm before you buy. Product names and
+        store names belong to their owners; this site copies no other site’s design,
+        text or images.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
