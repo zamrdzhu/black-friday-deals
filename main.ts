@@ -15,7 +15,7 @@
 // before submitting by running it twice into two directories and comparing
 // their sha256 sums — the dossier must match byte for byte.
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
@@ -23,9 +23,8 @@ import { buildDossier } from "./vendor/makefun-frontend.ts";
 const here = fileURLToPath(new URL(".", import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
-// Start from a clean output directory so a stale file from an earlier run
-// can never leak into this entry's dossier.
-if (existsSync(out)) rmSync(out, { recursive: true, force: true });
+// The output directory is created if needed (the grader mounts it as an
+// empty directory; it must not be removed, only created).
 mkdirSync(out, { recursive: true });
 
 // The site itself, and the screenshots of it running, in that order.
